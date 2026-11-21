@@ -28,9 +28,11 @@ CREATE TABLE alat (
 CREATE TABLE peminjaman (
     id_peminjaman SERIAL PRIMARY KEY,
     id_alat INTEGER REFERENCES alat(id_alat) ON DELETE RESTRICT,
+    nama_alat VARCHAR(100),
     nama_peminjam VARCHAR(100) NOT NULL,
     kelas VARCHAR(30) NOT NULL,
     tanggal_pinjam DATE NOT NULL DEFAULT CURRENT_DATE,
+    tanggal_rencana_kembali DATE,
     tanggal_kembali DATE,
     jumlah INTEGER NOT NULL CHECK (jumlah > 0),
     status status_kembali DEFAULT 'Dipinjam'

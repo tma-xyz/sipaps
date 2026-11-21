@@ -21,35 +21,22 @@ app.get('/api/stats', async (req, res) => {
       pool.query('SELECT COUNT(*) AS total FROM peminjaman'),
       pool.query(`
         SELECT
-          COUNT(*) FILTER (WHERE status = 'Dipinjam'
-            AND (tanggal_rencana_kembali IS NULL
-            OR tanggal_rencana_kembali >= CURRENT_DATE)
-          ) AS dipinjam,
+          COUNT(*) FILTER (WHERE status = 'Dipinjam') AS dipinjam,
           COUNT(*) FILTER (WHERE status = 'Dikembalikan') AS dikembalikan,
-          COUNT(*) FILTER (
-            WHERE status = 'Terlambat'
-            OR (status != 'Dikembalikan'
-            AND tanggal_rencana_kembali < CURRENT_DATE)
-          ) AS terlambat
+          COUNT(*) FILTER (WHERE status = 'Terlambat') AS terlambat
         FROM peminjaman
       `),
       pool.query(`
         SELECT
           p.id_peminjaman,
           p.id_alat,
-          COALESCE(p.nama_alat, a.nama_alat, '-') AS nama_alat,
+          COALESCE(a.nama_alat, '-') AS nama_alat,
           p.nama_peminjam,
           p.kelas,
           TO_CHAR(p.tanggal_pinjam, 'YYYY-MM-DD') AS tanggal_pinjam,
-          TO_CHAR(p.tanggal_rencana_kembali, 'YYYY-MM-DD') AS tanggal_rencana_kembali,
           TO_CHAR(p.tanggal_kembali, 'YYYY-MM-DD') AS tanggal_kembali,
           p.jumlah,
-          CASE
-            WHEN p.status != 'Dikembalikan'
-              AND p.tanggal_rencana_kembali < CURRENT_DATE
-            THEN 'Terlambat'
-            ELSE p.status
-          END AS status
+          p.status
         FROM peminjaman p
         LEFT JOIN alat a ON p.id_alat = a.id_alat
         ORDER BY p.id_peminjaman DESC
