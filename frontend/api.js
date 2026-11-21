@@ -1,9 +1,6 @@
-// Deteksi otomatis URL API backend:
-// - Saat Live Server (port 5500, 5501, 127.0.0.1, atau buka file langsung), arahkan ke server backend lokal: http://localhost:3000
-// - Saat di Vercel / domain produksi, gunakan relative path: '' (sehingga menjadi /api/...)
-const API_BASE = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') && window.location.port !== '3000' && window.location.port !== ''
-  ? 'http://localhost:3000'
-  : (window.location.protocol === 'file:' ? 'http://localhost:3000' : '');
+// URL Backend API SIPAPS
+// Diarahkan langsung ke backend Vercel yang sudah live
+const API_BASE = 'https://sipaps.vercel.app';
 
 const API_STATS = API_BASE + '/api/stats';
 const API_ALAT = API_BASE + '/api/alat';
