@@ -277,4 +277,8 @@ app.delete('/api/peminjaman/:id', async (req, res) => {
   } catch (e) { return res.status(500).json({ message: e.message }); }
 });
 
-app.listen(PORT, () => console.log(`Server berjalan di port ${PORT}`));
+if (require.main === module) {
+  app.listen(PORT, () => console.log(`Server berjalan di port ${PORT}`));
+}
+
+module.exports = app;
